@@ -69,6 +69,18 @@ const routes: Array<RouteRecordRaw> = [
     meta: { title: 'Entrar al panel', admin: true },
   },
   {
+    path: '/admin/perfil',
+    name: 'AdminProfile',
+    component: () => import('@/views/admin/AdminProfileView.vue'),
+    meta: { title: 'Mi perfil', admin: true, requiresAuth: true },
+  },
+  {
+    path: '/admin/contenido',
+    name: 'AdminContent',
+    component: () => import('@/views/admin/AdminContentView.vue'),
+    meta: { title: 'Contenido', admin: true, requiresAuth: true },
+  },
+  {
     path: '/admin',
     name: 'AdminProducts',
     component: () => import('@/views/admin/AdminProductsView.vue'),

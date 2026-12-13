@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { copy } from '@/config/copy'
 // Lámina técnica: vista frontal + vista lateral con cotas A, L, F y V.
 // Las cotas son letras, no números: cada cliente define sus medidas.
 import { onBeforeUnmount, onMounted, ref } from 'vue'
@@ -86,7 +87,7 @@ onBeforeUnmount(() => {
       </template>
       <!-- área de impresión -->
       <rect x="24" y="90" width="172" height="110" class="bp__print" />
-      <text x="110" y="150" text-anchor="middle" class="bp__label">ÁREA DE IMPRESIÓN</text>
+      <text x="110" y="150" text-anchor="middle" class="bp__label">{{ copy.SackBlueprint.texto }}</text>
 
       <!-- cota A (ancho) -->
       <line
@@ -134,19 +135,19 @@ onBeforeUnmount(() => {
       <line x1="0" y1="-32" x2="0" y2="-4" class="bp__thin" />
       <line x1="70" y1="-32" x2="70" y2="-4" class="bp__thin" />
       <text x="35" y="-30" text-anchor="middle" class="bp__tag">F</text>
-      <text x="35" y="306" text-anchor="middle" class="bp__label">VISTA LATERAL</text>
+      <text x="35" y="306" text-anchor="middle" class="bp__label">{{ copy.SackBlueprint.texto2 }}</text>
     </g>
-    <text x="180" y="396" text-anchor="middle" class="bp__label">VISTA FRONTAL</text>
+    <text x="180" y="396" text-anchor="middle" class="bp__label">{{ copy.SackBlueprint.texto3 }}</text>
 
     <!-- cajetín -->
     <g transform="translate(468 300)">
       <rect x="0" y="0" width="156" height="124" class="bp__line" />
       <line x1="0" y1="34" x2="156" y2="34" class="bp__thin" />
       <line x1="0" y1="78" x2="156" y2="78" class="bp__thin" />
-      <text x="10" y="22" class="bp__brand">ENVAPEL</text>
-      <text x="10" y="52" class="bp__small">PLANO</text>
+      <text x="10" y="22" class="bp__brand">{{ copy.SackBlueprint.texto4 }}</text>
+      <text x="10" y="52" class="bp__small">{{ copy.SackBlueprint.texto5 }}</text>
       <text x="10" y="68" class="bp__value">{{ code }}</text>
-      <text x="10" y="96" class="bp__small">CONSTRUCCIÓN</text>
+      <text x="10" y="96" class="bp__small">{{ copy.SackBlueprint.texto6 }}</text>
       <text x="10" y="112" class="bp__value">{{ name.toUpperCase().slice(0, 22) }}</text>
     </g>
 

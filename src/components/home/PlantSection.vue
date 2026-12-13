@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { copy } from '@/config/copy'
 import { site } from '@/config/site'
 import { processSteps } from '@/config/catalog'
 import BaseIcon from '@/components/ui/BaseIcon.vue'
@@ -30,10 +31,10 @@ import BaseIcon from '@/components/ui/BaseIcon.vue'
               <circle cx="60" cy="60" r="34" class="cert__core" />
               <text class="cert__around">
                 <textPath href="#seal-path">
-                  INOCUIDAD ALIMENTARIA · GFSI · INOCUIDAD ALIMENTARIA · GFSI ·
+                  {{ copy.PlantSection.texto }}
                 </textPath>
               </text>
-              <text x="60" y="58" text-anchor="middle" class="cert__big">FSSC</text>
+              <text x="60" y="58" text-anchor="middle" class="cert__big">{{ copy.PlantSection.texto2 }}</text>
               <text x="60" y="74" text-anchor="middle" class="cert__small">22000</text>
             </svg>
           </div>

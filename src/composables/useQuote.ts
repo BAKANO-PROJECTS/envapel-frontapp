@@ -1,4 +1,5 @@
-import { computed, reactive } from 'vue'
+import { copy } from '@/config/copy'
+import { computed, reactive, watch } from 'vue'
 import { whatsappLink } from '@/config/site'
 import { products } from '@/config/catalog'
 
@@ -16,14 +17,15 @@ const form = reactive({
   notes: '',
 })
 
-export const monthlyOptions = [
-  'Menos de 5.000',
-  '5.000 a 20.000',
-  '20.000 a 100.000',
-  'Más de 100.000',
-  'Aún no sé',
-]
-export const printOptions = ['Sí, con mi marca', 'Sin impresión', 'Necesito ayuda con el arte']
+export const monthlyOptions = copy.QuoteSection.consumo
+export const printOptions = copy.QuoteSection.impresion
+watch(
+  () => printOptions[0],
+  (next, old) => {
+    if (next && form.printed === old) form.printed = next
+  },
+  { immediate: true },
+)
 
 export function useQuote() {
   const canSend = computed(() => form.name.trim().length > 1 && form.product.trim().length > 1)
@@ -31,17 +33,17 @@ export function useQuote() {
   // El mensaje sale ya ordenado para que el asesor no tenga que repreguntar.
   const message = computed(() => {
     const lines = [
-      'Hola Envapel, quiero cotizar sacos.',
+      copy.mensajes.saludo,
       '',
-      `*Nombre:* ${form.name}`,
-      form.company ? `*Empresa:* ${form.company}` : null,
-      form.city ? `*Ciudad:* ${form.city}` : null,
-      `*Producto a envasar:* ${form.product}`,
-      `*Tipo de saco:* ${form.sack}`,
-      form.weight ? `*Peso por saco:* ${form.weight} kg` : null,
-      form.monthly ? `*Consumo mensual:* ${form.monthly} sacos` : null,
-      `*Impresión:* ${form.printed}`,
-      form.notes ? `*Detalles:* ${form.notes}` : null,
+      `*${copy.mensajes.etiquetas[0]}:* ${form.name}`,
+      form.company ? `*${copy.mensajes.etiquetas[1]}:* ${form.company}` : null,
+      form.city ? `*${copy.mensajes.etiquetas[2]}:* ${form.city}` : null,
+      `*${copy.mensajes.etiquetas[3]}:* ${form.product}`,
+      `*${copy.mensajes.etiquetas[4]}:* ${form.sack}`,
+      form.weight ? `*${copy.mensajes.etiquetas[5]}:* ${form.weight} kg` : null,
+      form.monthly ? `*${copy.mensajes.etiquetas[6]}:* ${form.monthly} sacos` : null,
+      `*${copy.mensajes.etiquetas[7]}:* ${form.printed}`,
+      form.notes ? `*${copy.mensajes.etiquetas[8]}:* ${form.notes}` : null,
     ]
     return lines.filter((l) => l !== null).join('\n')
   })

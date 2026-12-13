@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { copy } from '@/config/copy'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { site } from '@/config/site'
 
@@ -32,13 +33,13 @@ onBeforeUnmount(() => window.clearInterval(timer))
         <RouterLink to="/productos" class="btn btn--primary">{{ site.hero.primary }}</RouterLink>
         <RouterLink to="/contacto#cotizar" class="hero__link">{{ site.hero.secondary }}</RouterLink>
       </div>
-      <p class="hero__note"><span>Envapel S.A.</span><span>Durán · Ecuador</span></p>
+      <p class="hero__note"><span>{{ copy.HeroSection.texto }}</span><span>{{ copy.HeroSection.texto2 }}</span></p>
     </div>
 
-    <div class="hero__media" aria-roledescription="carrusel" aria-label="Fotos de Envapel">
+    <div class="hero__media" aria-roledescription="carrusel" :aria-label="copy.HeroSection.accesibilidad">
       <img
         v-for="(s, i) in slides"
-        :key="s.src"
+        :key="i"
         :src="s.src"
         :alt="s.alt"
         class="hero__img"
@@ -47,10 +48,10 @@ onBeforeUnmount(() => window.clearInterval(timer))
         :aria-hidden="i !== current"
       />
       <div class="hero__controls">
-        <button type="button" aria-label="Foto anterior" @click="go(current - 1)">‹</button>
+        <button type="button" :aria-label="copy.HeroSection.accesibilidad2" @click="go(current - 1)">‹</button>
         <button
-          v-for="(s, i) in slides"
-          :key="`dot-${s.src}`"
+          v-for="(_, i) in slides"
+          :key="`dot-${i}`"
           type="button"
           class="hero__dot"
           :class="{ 'is-active': i === current }"
@@ -58,9 +59,9 @@ onBeforeUnmount(() => window.clearInterval(timer))
           :aria-current="i === current"
           @click="go(i)"
         ></button>
-        <button type="button" aria-label="Foto siguiente" @click="go(current + 1)">›</button>
+        <button type="button" :aria-label="copy.HeroSection.accesibilidad3" @click="go(current + 1)">›</button>
         <button type="button" class="hero__pause" @click="paused = !paused">
-          {{ paused ? 'Reanudar' : 'Pausar' }}
+          {{ paused ? copy.HeroSection.texto3 : copy.HeroSection.texto4 }}
         </button>
       </div>
       <p class="hero__caption" aria-live="polite">

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { copy } from '@/config/copy'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { whatsappLink } from '@/config/site'
 import BaseIcon from '@/components/ui/BaseIcon.vue'
@@ -25,10 +26,10 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
       class="wa"
       target="_blank"
       rel="noopener"
-      aria-label="Escríbenos por WhatsApp"
+      :aria-label="copy.WhatsAppFloat.accesibilidad"
     >
       <BaseIcon name="whatsapp" />
-      <span class="wa__label">¿Cotizamos?</span>
+      <span class="wa__label">{{ copy.WhatsAppFloat.texto }}</span>
     </a>
   </Transition>
 </template>

@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import { copy } from '@/config/copy'
 import { site, whatsappLink } from '@/config/site'
 import PageBanner from '@/components/shared/PageBanner.vue'
 import QuoteSection from '@/components/home/QuoteSection.vue'
 import BaseIcon from '@/components/ui/BaseIcon.vue'
 
-const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address.mapsQuery)}`
+import { computed } from "vue"
+const mapsUrl = computed(() => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address.mapsQuery)}`)
 </script>
 
 <template>
@@ -18,22 +20,22 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
     <section class="contact__cards" id="ubicaciones">
       <div class="contact__cards-inner">
         <article class="contact__card">
-          <h2><BaseIcon name="industry" /> Planta de producción</h2>
+          <h2><BaseIcon name="industry" /> {{ copy.ContactoView.texto }}</h2>
           <p class="contact__strong">{{ site.address.plant }}</p>
-          <p>Fabricación y despachos a todo el Ecuador.</p>
+          <p>{{ copy.ContactoView.texto2 }}</p>
           <a :href="mapsUrl" target="_blank" rel="noopener noreferrer">
-            Abrir en Google Maps <BaseIcon name="arrow-up-right-from-square" />
+            {{ copy.ContactoView.texto3 }} <BaseIcon name="arrow-up-right-from-square" />
           </a>
         </article>
 
         <article class="contact__card">
-          <h2><BaseIcon name="building" /> Oficina comercial</h2>
+          <h2><BaseIcon name="building" /> {{ copy.ContactoView.texto4 }}</h2>
           <p class="contact__strong">{{ site.address.office }}</p>
-          <p>Atención directa del equipo comercial.</p>
+          <p>{{ copy.ContactoView.texto5 }}</p>
         </article>
 
         <article class="contact__card contact__card--dark">
-          <h2><BaseIcon name="envelope" /> Escríbenos</h2>
+          <h2><BaseIcon name="envelope" /> {{ copy.ContactoView.texto6 }}</h2>
           <a class="contact__strong" :href="`mailto:${site.email}`">{{ site.email }}</a>
           <a
             class="contact__strong"
@@ -43,7 +45,7 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
           >
             <BaseIcon name="whatsapp" /> {{ site.phoneDisplay }}
           </a>
-          <p>Respondemos en horario laboral, de lunes a viernes.</p>
+          <p>{{ copy.ContactoView.texto7 }}</p>
         </article>
       </div>
     </section>

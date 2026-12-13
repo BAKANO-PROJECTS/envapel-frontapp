@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { copy } from '@/config/copy'
 // Mismo orden que la maqueta del cliente. El inicio presenta y deriva: el detalle vive en las páginas de cada sección
 // (productos, aplicaciones, características, inocuidad, nosotros, contacto).
 import HeroSection from '@/components/home/HeroSection.vue'
@@ -15,10 +16,10 @@ import CtaBand from '@/components/shared/CtaBand.vue'
     <ProductsSection />
     <BackingSection />
     <CtaBand
-      eyebrow="Hablemos de su próximo empaque"
-      title="Su producto. Nuestra especialidad."
-      text="Comparta los requisitos de su operación. Nuestro equipo le ayudará a definir la estructura y presentación del saco."
-      label="Solicitar cotización"
+      :eyebrow="copy.HomeView.eyebrow"
+      :title="copy.HomeView.title"
+      :text="copy.HomeView.text"
+      :label="copy.HomeView.label"
     />
   </div>
 </template>

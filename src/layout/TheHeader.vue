@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { copy } from '@/config/copy'
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { site, whatsappLink } from '@/config/site'
@@ -57,11 +58,11 @@ onBeforeUnmount(() => {
 <template>
   <header ref="root" class="header" :class="{ 'header--scrolled': scrolled || mobileOpen }">
     <div class="header__inner">
-      <RouterLink to="/" class="header__logo" aria-label="Envapel, ir al inicio">
+      <RouterLink to="/" class="header__logo" :aria-label="copy.TheHeader.accesibilidad">
         <BrandLogo />
       </RouterLink>
 
-      <nav id="menu-principal" class="header__nav" aria-label="Principal">
+      <nav id="menu-principal" class="header__nav" :aria-label="copy.TheHeader.accesibilidad2">
         <RouterLink
           v-for="(link, i) in site.nav"
           :key="link.to"
@@ -78,7 +79,7 @@ onBeforeUnmount(() => {
           target="_blank"
           rel="noopener"
         >
-          <BaseIcon name="whatsapp" /> Cotizar
+          <BaseIcon name="whatsapp" /> {{ copy.TheHeader.texto }}
         </a>
         <!-- Solo en el menú móvil: el contacto a mano sin bajar al footer -->
         <div class="header__meta">

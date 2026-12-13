@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { copy } from '@/config/copy'
 import { computed, watchEffect } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { site, whatsappLink } from '@/config/site'
@@ -31,10 +32,10 @@ function quote() {
 <template>
   <article v-if="product" class="product">
     <div class="product__inner">
-      <nav class="product__crumbs" aria-label="Ruta">
-        <RouterLink to="/">Inicio</RouterLink>
+      <nav class="product__crumbs" :aria-label="copy.ProductView.accesibilidad">
+        <RouterLink to="/">{{ copy.ProductView.texto }}</RouterLink>
         <BaseIcon name="chevron-right" />
-        <RouterLink to="/productos">Productos</RouterLink>
+        <RouterLink to="/productos">{{ copy.ProductView.texto2 }}</RouterLink>
         <BaseIcon name="chevron-right" />
         <span>{{ product.name }}</span>
       </nav>
@@ -46,7 +47,7 @@ function quote() {
         </div>
 
         <div class="product__info">
-          <p class="section-head__eyebrow">Ficha técnica</p>
+          <p class="section-head__eyebrow">{{ copy.ProductView.texto3 }}</p>
           <h1 class="product__title">{{ product.name }}</h1>
           <p class="product__desc">{{ product.description }}</p>
 
@@ -59,17 +60,17 @@ function quote() {
 
           <div class="product__actions">
             <button class="btn btn--primary" @click="quote">
-              Cotizar este saco <BaseIcon name="arrow-right" />
+              {{ copy.ProductView.texto4 }} <BaseIcon name="arrow-right" />
             </button>
             <a
               :href="
-                whatsappLink(`Hola Envapel, quiero información del ${product.name.toLowerCase()}.`)
+                whatsappLink(`${copy.mensajes.informacion} ${product.name.toLowerCase()}.`)
               "
               class="btn btn--whatsapp"
               target="_blank"
               rel="noopener"
             >
-              <BaseIcon name="whatsapp" /> Escribir ahora
+              <BaseIcon name="whatsapp" /> {{ copy.ProductView.texto5 }}
             </a>
           </div>
         </div>
@@ -77,19 +78,19 @@ function quote() {
 
       <div class="product__extra">
         <section class="product__box">
-          <h2>Ideal para</h2>
+          <h2>{{ copy.ProductView.texto6 }}</h2>
           <ul>
             <li v-for="tag in product.idealFor" :key="tag"><BaseIcon name="check" /> {{ tag }}</li>
           </ul>
         </section>
         <section class="product__box">
-          <h2>Opciones</h2>
+          <h2>{{ copy.ProductView.texto7 }}</h2>
           <ul>
             <li v-for="opt in product.options" :key="opt"><BaseIcon name="plus" /> {{ opt }}</li>
           </ul>
         </section>
         <section class="product__box product__box--dark">
-          <h2>Otras construcciones</h2>
+          <h2>{{ copy.ProductView.texto8 }}</h2>
           <RouterLink
             v-for="o in others"
             :key="o.slug"
@@ -104,8 +105,8 @@ function quote() {
   </article>
 
   <section v-else class="product product--missing">
-    <h1 class="product__title">No encontramos ese producto</h1>
-    <RouterLink to="/productos" class="btn btn--primary">Ver todos los sacos</RouterLink>
+    <h1 class="product__title">{{ copy.ProductView.texto9 }}</h1>
+    <RouterLink to="/productos" class="btn btn--primary">{{ copy.ProductView.texto10 }}</RouterLink>
   </section>
 </template>
 

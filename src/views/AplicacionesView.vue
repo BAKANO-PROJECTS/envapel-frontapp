@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { copy } from '@/config/copy'
 import { site } from '@/config/site'
 import { sectors } from '@/config/catalog'
 import { useCatalog } from '@/composables/useCatalog'
@@ -20,9 +21,7 @@ load()
 
     <div class="apps__inner">
       <p class="apps__intro">
-        El mismo papel no resuelve todos los productos. Un fertilizante higroscópico, una harina
-        que toca alimento y un carbón de puntas duras piden estructuras distintas: por eso cada
-        sector tiene su punto de partida.
+        {{ copy.AplicacionesView.texto }}
       </p>
 
       <div class="apps__grid">
@@ -46,16 +45,15 @@ load()
       </div>
 
       <p class="apps__note">
-        Fotografías referenciales de aplicaciones. La compatibilidad de cada saco se valida con tu
-        producto y su uso previsto antes de fabricar.
+        {{ copy.AplicacionesView.texto2 }}
       </p>
     </div>
 
     <CtaBand
-      eyebrow="¿No ves tu producto?"
-      title="Si pesa, se derrama o se come, probablemente lo podemos empacar."
-      text="Cuéntanos qué envasas y te decimos con franqueza si el papel multicapa es la solución o no."
-      label="Consultar mi caso"
+      :eyebrow="copy.AplicacionesView.eyebrow"
+      :title="copy.AplicacionesView.title"
+      :text="copy.AplicacionesView.text"
+      :label="copy.AplicacionesView.label"
     />
   </div>
 </template>

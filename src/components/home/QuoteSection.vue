@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { copy } from '@/config/copy'
 import { site, whatsappLink } from '@/config/site'
 import { useCatalog } from '@/composables/useCatalog'
 import { monthlyOptions, printOptions, useQuote } from '@/composables/useQuote'
@@ -22,64 +23,64 @@ const { form, canSend, previewHtml, send } = useQuote()
         <form class="quote__form" @submit.prevent="send">
           <div class="quote__row">
             <div class="field">
-              <label for="q-name">Nombre *</label>
+              <label for="q-name">{{ copy.QuoteSection.texto }}</label>
               <input id="q-name" v-model="form.name" autocomplete="name" required />
             </div>
             <div class="field">
-              <label for="q-company">Empresa</label>
+              <label for="q-company">{{ copy.QuoteSection.texto2 }}</label>
               <input id="q-company" v-model="form.company" autocomplete="organization" />
             </div>
           </div>
           <div class="quote__row">
             <div class="field">
-              <label for="q-product">¿Qué vas a envasar? *</label>
+              <label for="q-product">{{ copy.QuoteSection.texto3 }}</label>
               <input
                 id="q-product"
                 v-model="form.product"
-                placeholder="Ej: fertilizante granulado"
+                :placeholder="copy.QuoteSection.placeholder"
                 required
               />
             </div>
             <div class="field">
-              <label for="q-city">Ciudad</label>
+              <label for="q-city">{{ copy.QuoteSection.texto4 }}</label>
               <input id="q-city" v-model="form.city" autocomplete="address-level2" />
             </div>
           </div>
           <div class="quote__row">
             <div class="field">
-              <label for="q-sack">Tipo de saco</label>
+              <label for="q-sack">{{ copy.QuoteSection.texto5 }}</label>
               <select id="q-sack" v-model="form.sack">
                 <option v-for="p in products" :key="p.slug">{{ p.name }}</option>
-                <option>No estoy seguro, necesito asesoría</option>
+                <option>{{ copy.QuoteSection.texto6 }}</option>
               </select>
             </div>
             <div class="field field--short">
-              <label for="q-weight">Peso por saco (kg)</label>
-              <input id="q-weight" v-model="form.weight" inputmode="decimal" placeholder="25" />
+              <label for="q-weight">{{ copy.QuoteSection.texto7 }}</label>
+              <input id="q-weight" v-model="form.weight" inputmode="decimal" :placeholder="copy.QuoteSection.placeholder2" />
             </div>
           </div>
           <div class="quote__row">
             <div class="field">
-              <label for="q-monthly">Sacos al mes</label>
+              <label for="q-monthly">{{ copy.QuoteSection.texto8 }}</label>
               <select id="q-monthly" v-model="form.monthly">
-                <option value="">Selecciona</option>
+                <option value="">{{ copy.QuoteSection.texto9 }}</option>
                 <option v-for="o in monthlyOptions" :key="o">{{ o }}</option>
               </select>
             </div>
             <div class="field">
-              <label for="q-print">¿Impreso?</label>
+              <label for="q-print">{{ copy.QuoteSection.texto10 }}</label>
               <select id="q-print" v-model="form.printed">
                 <option v-for="o in printOptions" :key="o">{{ o }}</option>
               </select>
             </div>
           </div>
           <div class="field">
-            <label for="q-notes">Medidas o detalles</label>
+            <label for="q-notes">{{ copy.QuoteSection.texto11 }}</label>
             <textarea
               id="q-notes"
               v-model="form.notes"
               rows="3"
-              placeholder="Ancho x largo x fuelle, barrera, colores…"
+              :placeholder="copy.QuoteSection.placeholder3"
             ></textarea>
           </div>
           <button type="submit" class="btn btn--whatsapp quote__submit" :disabled="!canSend">
@@ -90,10 +91,10 @@ const { form, canSend, previewHtml, send } = useQuote()
         <aside class="quote__side">
           <div class="chat">
             <div class="chat__head">
-              <img src="/favicon.svg" alt="" width="36" height="24" />
+              <img :src="copy.QuoteSection.src" alt="" width="36" height="24" />
               <div>
-                <strong>Envapel · Ventas</strong>
-                <span>Vista previa de tu mensaje</span>
+                <strong>{{ copy.QuoteSection.texto12 }}</strong>
+                <span>{{ copy.QuoteSection.texto13 }}</span>
               </div>
             </div>
             <div class="chat__wall">

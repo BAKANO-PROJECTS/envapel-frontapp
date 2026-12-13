@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { copy } from '@/config/copy'
 import { site, whatsappLink } from '@/config/site'
 import { detailFor } from '@/config/catalog'
 import { useCatalog } from '@/composables/useCatalog'
@@ -20,7 +21,7 @@ const { products } = useCatalog()
         <article v-for="p in products" :key="p.slug" class="card">
           <div class="card__visual">
             <img
-              :src="p.image?.url || detailFor(p.slug)?.image || '/images/sacos-corporativos.webp'"
+              :src="p.image?.url || detailFor(p.slug)?.image || copy.ProductsSection.src"
               :alt="p.name"
               class="card__photo"
               loading="lazy"
@@ -35,10 +36,10 @@ const { products } = useCatalog()
             </ul>
             <div class="card__actions">
               <RouterLink :to="`/productos/${p.slug}`" class="card__link">
-                Ver ficha técnica <BaseIcon name="arrow-right" />
+                {{ copy.ProductsSection.texto }} <BaseIcon name="arrow-right" />
               </RouterLink>
               <a
-                :href="whatsappLink(`Hola Envapel, quiero cotizar un ${p.name.toLowerCase()}.`)"
+                :href="whatsappLink(`${copy.mensajes.solicitud} ${p.name.toLowerCase()}.`)"
                 class="card__wa"
                 target="_blank"
                 rel="noopener"

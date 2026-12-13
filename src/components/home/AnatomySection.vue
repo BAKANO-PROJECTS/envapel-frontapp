@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { copy } from '@/config/copy'
 import { computed, ref } from 'vue'
 import { site } from '@/config/site'
 import { layers } from '@/config/catalog'
@@ -35,7 +36,7 @@ function sheetY(index: number) {
           class="anatomy__svg"
           viewBox="0 0 420 380"
           role="img"
-          aria-label="Capas de un saco multicapa"
+          :aria-label="copy.AnatomySection.accesibilidad"
          
         >
           <g
@@ -76,8 +77,7 @@ function sheetY(index: number) {
             </div>
           </Transition>
           <p class="anatomy__note">
-            <BaseIcon name="circle-info" /> El número de hojas y la barrera se definen según el peso
-            y el producto.
+            <BaseIcon name="circle-info" /> {{ copy.AnatomySection.texto }}
           </p>
         </div>
       </div>

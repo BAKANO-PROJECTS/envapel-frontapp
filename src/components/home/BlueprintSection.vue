@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { copy } from '@/config/copy'
 import { computed, ref } from 'vue'
 import { site } from '@/config/site'
 import { useCatalog } from '@/composables/useCatalog'
@@ -22,12 +23,12 @@ const current = ref(tabs.value[0]?.slug ?? '')
 // Si el panel cambia los productos, la pestaña elegida puede dejar de existir.
 const tab = computed(() => tabs.value.find((t) => t.slug === current.value) ?? tabs.value[0])
 
-const legend = [
-  { key: 'A', name: 'Ancho', text: 'Medida frontal del saco lleno. Define el área de impresión.' },
-  { key: 'L', name: 'Largo', text: 'De fondo a fondo. Junto al ancho fija la capacidad.' },
-  { key: 'F', name: 'Fuelle', text: 'Profundidad lateral: da volumen y estabilidad al apilar.' },
-  { key: 'V', name: 'Válvula', text: 'Boca de llenado para ensacadoras. Solo en valvulados.' },
-]
+const legend = computed(() => [
+  { key: 'A', name: copy.BlueprintSection.name, text: copy.BlueprintSection.text },
+  { key: 'L', name: copy.BlueprintSection.name2, text: copy.BlueprintSection.text2 },
+  { key: 'F', name: copy.BlueprintSection.name3, text: copy.BlueprintSection.text3 },
+  { key: 'V', name: copy.BlueprintSection.name4, text: copy.BlueprintSection.text4 },
+])
 </script>
 
 <template>
@@ -39,7 +40,7 @@ const legend = [
         <p class="section-head__text">{{ site.blueprint.text }}</p>
       </header>
 
-      <div class="blueprint__tabs" role="tablist" aria-label="Tipo de saco">
+      <div class="blueprint__tabs" role="tablist" :aria-label="copy.BlueprintSection.accesibilidad">
         <button
           v-for="t in tabs"
           :key="t.slug"

@@ -229,14 +229,14 @@ export const site = {
   admin: {
     title: 'Panel Envapel',
     loginTitle: 'Entrar al panel',
-    loginText: 'Administra los sacos que se muestran en la web.',
+    loginText: 'Edita las páginas, las imágenes y el catálogo de Envapel.',
     productsTitle: 'Productos',
     productsText:
       'Lo que publiques aquí aparece en la web al instante. Los borradores solo los ves tú.',
     empty: 'Todavía no hay productos. Crea el primero.',
     newProduct: 'Nuevo producto',
     imageHelp:
-      'Foto del saco en JPG o PNG, de hasta 10 MB. Sin foto, la web usa la foto de referencia del tipo de saco.',
+      'Foto del saco en JPG, PNG o WebP, de hasta 4 MB. Sin foto, la web usa la foto de referencia del tipo de saco.',
     deleteConfirm: '¿Eliminar este producto? Esta acción no se puede deshacer.',
   },
 } as const

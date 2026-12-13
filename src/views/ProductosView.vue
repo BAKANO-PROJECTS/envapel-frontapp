@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { copy } from '@/config/copy'
 import { site } from '@/config/site'
 import { useCatalog } from '@/composables/useCatalog'
 import PageBanner from '@/components/shared/PageBanner.vue'
@@ -19,7 +20,7 @@ load()
       :text="site.pages.productos.text"
     />
 
-    <nav class="catalog__subnav" aria-label="Más información sobre los sacos">
+    <nav class="catalog__subnav" :aria-label="copy.ProductosView.accesibilidad">
       <div class="catalog__subnav-inner">
         <RouterLink v-for="link in site.productSubnav" :key="link.to" :to="link.to">
           {{ link.label }} <BaseIcon name="arrow-right" />
@@ -39,16 +40,15 @@ load()
       <FormatComparison />
 
       <p class="catalog__note">
-        Las imágenes son representaciones referenciales. Las características de cada saco quedan
-        definidas en la especificación y la muestra que aprobamos contigo antes de fabricar.
+        {{ copy.ProductosView.texto }}
       </p>
     </div>
 
     <CtaBand
-      eyebrow="Desarrollo a medida"
-      title="¿Tu producto no calza en ningún formato de catálogo?"
-      text="Dimensiones, capas, gramajes, válvula y arte se definen según tu proyecto. Cuéntanos qué empacas y lo resolvemos juntos."
-      label="Solicitar desarrollo a medida"
+      :eyebrow="copy.ProductosView.eyebrow"
+      :title="copy.ProductosView.title"
+      :text="copy.ProductosView.text"
+      :label="copy.ProductosView.label"
       to="/contacto"
     />
   </div>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { copy } from '@/config/copy'
 import { site, whatsappLink } from '@/config/site'
 import { useCatalog } from '@/composables/useCatalog'
 import BrandLogo from '@/components/BrandLogo.vue'
@@ -25,7 +26,7 @@ const year = new Date().getFullYear()
       </div>
 
       <div class="footer__col">
-        <h2 class="footer__heading">Productos</h2>
+        <h2 class="footer__heading">{{ copy.TheFooter.texto }}</h2>
         <RouterLink v-for="p in products" :key="p.slug" :to="`/productos/${p.slug}`">
           {{ p.name }}
         </RouterLink>
@@ -35,7 +36,7 @@ const year = new Date().getFullYear()
       </div>
 
       <div class="footer__col">
-        <h2 class="footer__heading">Empresa</h2>
+        <h2 class="footer__heading">{{ copy.TheFooter.texto2 }}</h2>
         <RouterLink v-for="link in site.nav.slice(1)" :key="link.to" :to="link.to">
           {{ link.label }}
         </RouterLink>
@@ -45,7 +46,7 @@ const year = new Date().getFullYear()
       </div>
 
       <div class="footer__col">
-        <h2 class="footer__heading">Dónde estamos</h2>
+        <h2 class="footer__heading">{{ copy.TheFooter.texto3 }}</h2>
         <p><BaseIcon name="industry" /> {{ site.address.plant }}</p>
         <p><BaseIcon name="building" /> {{ site.address.office }}</p>
         <a v-if="site.email" :href="`mailto:${site.email}`">
@@ -55,9 +56,9 @@ const year = new Date().getFullYear()
     </div>
 
     <div class="footer__bar">
-      <span>© {{ year }} {{ site.legalName }} · RUC {{ site.ruc }} · {{ site.slogan }}</span>
+      <span>© {{ year }} {{ site.legalName }} {{ copy.TheFooter.texto4 }} {{ site.ruc }} · {{ site.slogan }}</span>
       <span class="footer__credit">
-        Sitio por <a href="https://bakano.ec" target="_blank" rel="noopener">Bakano</a>
+        {{ copy.TheFooter.texto5 }} <a href="https://bakano.ec" target="_blank" rel="noopener">{{ copy.TheFooter.texto6 }}</a>
       </span>
     </div>
   </footer>

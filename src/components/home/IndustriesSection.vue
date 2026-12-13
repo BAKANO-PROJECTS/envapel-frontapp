@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { copy } from '@/config/copy'
 import { site, whatsappLink } from '@/config/site'
 import { industries } from '@/config/catalog'
 import BaseIcon from '@/components/ui/BaseIcon.vue'
@@ -17,7 +18,7 @@ import BaseIcon from '@/components/ui/BaseIcon.vue'
         <li v-for="item in industries" :key="item.name">
           <a
             class="industry"
-            :href="whatsappLink(`Hola Envapel, necesito sacos para ${item.name.toLowerCase()}.`)"
+            :href="whatsappLink(`${copy.mensajes.industria} ${item.name.toLowerCase()}.`)"
             target="_blank"
             rel="noopener"
           >
@@ -32,7 +33,7 @@ import BaseIcon from '@/components/ui/BaseIcon.vue'
       </ul>
 
       <RouterLink to="/aplicaciones" class="industries__more">
-        Ver todos los sectores de aplicación <BaseIcon name="arrow-right" />
+        {{ copy.IndustriesSection.texto }} <BaseIcon name="arrow-right" />
       </RouterLink>
     </div>
   </section>

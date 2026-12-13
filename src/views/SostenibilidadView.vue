@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { copy } from '@/config/copy'
 import { site } from '@/config/site'
 import PageBanner from '@/components/shared/PageBanner.vue'
 import BaseIcon from '@/components/ui/BaseIcon.vue'
@@ -23,8 +24,8 @@ import BaseIcon from '@/components/ui/BaseIcon.vue'
     <section class="green__detail">
       <div class="green__detail-inner">
         <div class="green__copy">
-          <p class="section-head__eyebrow">Decisiones responsables</p>
-          <h2 class="green__title">El material adecuado, en la cantidad justa.</h2>
+          <p class="section-head__eyebrow">{{ copy.SostenibilidadView.texto }}</p>
+          <h2 class="green__title">{{ copy.SostenibilidadView.texto2 }}</h2>
           <p v-for="(paragraph, i) in site.sustainability.body" :key="i">{{ paragraph }}</p>
           <RouterLink to="/contacto" class="btn btn--ghost green__btn">
             {{ site.sustainability.cta }} <BaseIcon name="arrow-right" />
@@ -32,8 +33,8 @@ import BaseIcon from '@/components/ui/BaseIcon.vue'
         </div>
         <figure class="green__photo">
           <img
-            src="/images/bosque.webp"
-            alt="Bosque tropical verde"
+            :src="copy.SostenibilidadView.src"
+            :alt="copy.SostenibilidadView.alt"
             loading="lazy"
             decoding="async"
           />

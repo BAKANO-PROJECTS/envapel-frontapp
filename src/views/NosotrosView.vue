@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { copy } from '@/config/copy'
 import { site } from '@/config/site'
 import { processSteps } from '@/config/catalog'
 import PageBanner from '@/components/shared/PageBanner.vue'
@@ -28,8 +29,8 @@ import CtaBand from '@/components/shared/CtaBand.vue'
         </div>
         <figure class="about__photo">
           <img
-            src="/images/sacos-paletizados.webp"
-            alt="Sacos de papel kraft apilados sobre pallets"
+            :src="copy.NosotrosView.src"
+            :alt="copy.NosotrosView.alt"
             loading="lazy"
             decoding="async"
           />
@@ -56,10 +57,10 @@ import CtaBand from '@/components/shared/CtaBand.vue'
     <PlantSection />
 
     <CtaBand
-      eyebrow="Hablemos"
-      title="Atención directa de fábrica, sin intermediarios."
-      text="Coordina con nuestro equipo comercial la revisión de tu requerimiento o una visita a la planta."
-      label="Contactar a Envapel"
+      :eyebrow="copy.NosotrosView.eyebrow"
+      :title="copy.NosotrosView.title"
+      :text="copy.NosotrosView.text"
+      :label="copy.NosotrosView.label"
     />
   </div>
 </template>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { copy } from '@/config/copy'
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { whatsappLink } from '@/config/site'
@@ -44,7 +45,7 @@ function quote() {
     </div>
 
     <div class="row__copy">
-      <p class="section-head__eyebrow">Sacos multicapa</p>
+      <p class="section-head__eyebrow">{{ copy.ProductDetailRow.texto }}</p>
       <h2 class="row__title">{{ product.name }}</h2>
 
       <template v-if="detail">
@@ -65,7 +66,7 @@ function quote() {
       </dl>
 
       <div v-if="detail" class="row__sectors">
-        <h3>Lo fabricamos para</h3>
+        <h3>{{ copy.ProductDetailRow.texto2 }}</h3>
         <ul>
           <li v-for="sector in detail.sectors" :key="sector">
             <BaseIcon name="check" /> {{ sector }}
@@ -75,18 +76,18 @@ function quote() {
 
       <div class="row__actions">
         <button class="btn btn--primary" @click="quote">
-          Cotizar este saco <BaseIcon name="arrow-right" />
+          {{ copy.ProductDetailRow.texto3 }} <BaseIcon name="arrow-right" />
         </button>
         <RouterLink :to="`/productos/${product.slug}`" class="row__link">
-          Ver ficha completa
+          {{ copy.ProductDetailRow.texto4 }}
         </RouterLink>
         <a
-          :href="whatsappLink(`Hola Envapel, quiero información del ${product.name.toLowerCase()}.`)"
+          :href="whatsappLink(`${copy.mensajes.informacion} ${product.name.toLowerCase()}.`)"
           class="row__link row__link--wa"
           target="_blank"
           rel="noopener"
         >
-          <BaseIcon name="whatsapp" /> WhatsApp
+          <BaseIcon name="whatsapp" /> {{ copy.ProductDetailRow.texto5 }}
         </a>
       </div>
     </div>

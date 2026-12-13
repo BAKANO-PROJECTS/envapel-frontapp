@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { copy } from '@/config/copy'
 // Logotipo oficial que entregó el cliente (PNG del paquete Envapel_HTML, sin el margen blanco).
 // Sobre fondos oscuros va dentro de una placa blanca para respetar sus colores.
 withDefaults(defineProps<{ tone?: 'dark' | 'light' }>(), { tone: 'dark' })
@@ -6,7 +7,7 @@ withDefaults(defineProps<{ tone?: 'dark' | 'light' }>(), { tone: 'dark' })
 
 <template>
   <span class="logo" :class="`logo--${tone}`">
-    <img class="logo__img" src="/images/envapel-logo.png" alt="Envapel" width="246" height="182" />
+    <img class="logo__img" :src="copy.BrandLogo.src" :alt="copy.BrandLogo.alt" width="246" height="182" />
   </span>
 </template>
 

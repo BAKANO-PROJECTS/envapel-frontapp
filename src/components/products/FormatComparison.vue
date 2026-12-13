@@ -1,23 +1,24 @@
 <script setup lang="ts">
+import { copy } from '@/config/copy'
 import { formatComparison } from '@/config/catalog'
 </script>
 
 <template>
   <section id="comparativa" class="compare">
     <header class="section-head">
-      <p class="section-head__eyebrow">Selección del formato</p>
+      <p class="section-head__eyebrow">{{ copy.FormatComparison.texto }}</p>
       <h2 class="section-head__title">{{ formatComparison.title }}</h2>
       <p class="section-head__text">{{ formatComparison.text }}</p>
     </header>
 
-    <div class="compare__scroll" role="region" aria-label="Comparación de formatos de saco" tabindex="0">
+    <div class="compare__scroll" role="region" :aria-label="copy.FormatComparison.accesibilidad" tabindex="0">
       <table>
-        <caption class="visually-hidden">Comparativa de sacos de papel multicapa</caption>
+        <caption class="visually-hidden">{{ copy.FormatComparison.texto2 }}</caption>
         <thead>
           <tr>
-            <th scope="col">Criterio</th>
-            <th scope="col">Boca abierta</th>
-            <th scope="col">Valvulado</th>
+            <th scope="col">{{ copy.FormatComparison.texto3 }}</th>
+            <th scope="col">{{ copy.FormatComparison.texto4 }}</th>
+            <th scope="col">{{ copy.FormatComparison.texto5 }}</th>
           </tr>
         </thead>
         <tbody>

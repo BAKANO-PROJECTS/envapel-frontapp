@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { copy } from '@/config/copy'
 import { site } from '@/config/site'
 import PageBanner from '@/components/shared/PageBanner.vue'
 import CtaBand from '@/components/shared/CtaBand.vue'
@@ -20,12 +21,10 @@ import BaseIcon from '@/components/ui/BaseIcon.vue'
           <BaseIcon name="check" class="safety__check" />
         </div>
         <div>
-          <h2 class="safety__title">Certificación FSSC 22000 v6, emitida por SGS</h2>
+          <h2 class="safety__title">{{ copy.InocuidadView.texto }}</h2>
           <p class="safety__text">{{ site.foodSafety.lead }}</p>
           <p class="safety__text">
-            En la práctica significa que, cuando tu saco va a tocar harina, azúcar, leche en polvo
-            o balanceado, detrás hay procesos auditados: no solo papel de buena calidad, sino una
-            fábrica que trabaja con reglas de inocuidad verificadas por un tercero.
+            {{ copy.InocuidadView.texto2 }}
           </p>
         </div>
       </div>
@@ -42,10 +41,10 @@ import BaseIcon from '@/components/ui/BaseIcon.vue'
     </div>
 
     <CtaBand
-      eyebrow="Documentación"
-      title="¿Necesitas el alcance del certificado para tu auditoría?"
-      text="Escríbenos y te compartimos el alcance y la documentación de respaldo para tu equipo de calidad."
-      label="Consultar alcance y documentación"
+      :eyebrow="copy.InocuidadView.eyebrow"
+      :title="copy.InocuidadView.title"
+      :text="copy.InocuidadView.text"
+      :label="copy.InocuidadView.label"
     />
   </div>
 </template>
