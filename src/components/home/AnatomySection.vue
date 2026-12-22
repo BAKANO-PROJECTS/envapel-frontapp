@@ -6,6 +6,7 @@ import { layers } from '@/config/catalog'
 import BaseIcon from '@/components/ui/BaseIcon.vue'
 
 
+const failedDiagram = ref('')
 const activeId = ref(layers[0]!.id)
 const active = computed(() => layers.find((l) => l.id === activeId.value) ?? layers[0]!)
 
@@ -32,12 +33,20 @@ function sheetY(index: number) {
       </header>
 
       <div class="anatomy__stage">
+        <img
+          v-if="site.anatomy.diagram.src && site.anatomy.diagram.src !== failedDiagram"
+          :src="site.anatomy.diagram.src"
+          :alt="site.anatomy.diagram.alt"
+          class="anatomy__svg"
+          loading="lazy"
+          @error="failedDiagram = site.anatomy.diagram.src"
+        />
         <svg
+          v-else
           class="anatomy__svg"
           viewBox="0 0 420 380"
           role="img"
           :aria-label="copy.AnatomySection.accesibilidad"
-         
         >
           <g
             v-for="{ layer, i } in drawOrder"
