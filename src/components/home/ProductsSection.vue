@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { copy } from '@/config/copy'
 import { site, whatsappLink } from '@/config/site'
-import { detailFor } from '@/config/catalog'
+import ProductGallery from '@/components/products/ProductGallery.vue'
 import { useCatalog } from '@/composables/useCatalog'
 import BaseIcon from '@/components/ui/BaseIcon.vue'
 
@@ -19,15 +19,7 @@ const { products } = useCatalog()
 
       <div class="products__list">
         <article v-for="p in products" :key="p.slug" class="card">
-          <div class="card__visual">
-            <img
-              :src="p.image?.url || detailFor(p.slug)?.image || copy.ProductsSection.src"
-              :alt="p.name"
-              class="card__photo"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
+          <ProductGallery class="card__visual" :product="p" :fallback="copy.ProductsSection.src" />
           <div class="card__body">
             <h3 class="card__title">{{ p.name }}</h3>
             <p class="card__short">{{ p.short }}</p>
@@ -81,20 +73,9 @@ const { products } = useCatalog()
   }
 
   &__visual {
-    position: relative;
-    @include flex(row, center, center);
-    height: 16rem;
-    background: $sand;
+    --photo-height: 16rem;
     border-bottom: 1px solid $line;
-    overflow: hidden;
   }
-
-  &__photo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
 
   &__body {
     @include flex(column, flex-start, flex-start, 0.75rem);
