@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import { copy } from '@/config/copy'
 import { site } from '@/config/site'
 import { processSteps } from '@/config/catalog'
 import BaseIcon from '@/components/ui/BaseIcon.vue'
 
+const failedSeal = ref('')
 </script>
 
 <template>
@@ -22,8 +24,17 @@ import BaseIcon from '@/components/ui/BaseIcon.vue'
         </header>
 
         <aside class="cert">
-          <div class="cert__seal" aria-hidden="true">
-            <svg viewBox="0 0 120 120">
+          <div class="cert__seal">
+            <img
+              v-if="site.plant.seal.src && site.plant.seal.src !== failedSeal"
+              :key="site.plant.seal.src"
+              :src="site.plant.seal.src"
+              :alt="site.plant.seal.alt"
+              loading="lazy"
+              decoding="async"
+              @error="failedSeal = site.plant.seal.src"
+            />
+            <svg v-else viewBox="0 0 120 120" aria-hidden="true">
               <defs>
                 <path id="seal-path" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0" />
               </defs>
@@ -34,7 +45,9 @@ import BaseIcon from '@/components/ui/BaseIcon.vue'
                   {{ copy.PlantSection.texto }}
                 </textPath>
               </text>
-              <text x="60" y="58" text-anchor="middle" class="cert__big">{{ copy.PlantSection.texto2 }}</text>
+              <text x="60" y="58" text-anchor="middle" class="cert__big">
+                {{ copy.PlantSection.texto2 }}
+              </text>
               <text x="60" y="74" text-anchor="middle" class="cert__small">22000</text>
             </svg>
           </div>
@@ -115,17 +128,26 @@ import BaseIcon from '@/components/ui/BaseIcon.vue'
 
 .cert {
   flex: 1 1 40%;
-  padding: 2rem;
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
   border-radius: $radius-lg;
   background: rgba($paper, 0.06);
   border: 1px solid rgba($paper, 0.14);
+  overflow-wrap: anywhere;
 
   &__seal {
-    width: 7.5rem;
     margin-bottom: 1.25rem;
 
+    img,
     svg {
-      animation: spin 40s linear infinite;
+      display: block;
+      height: 7.5rem;
+    }
+
+    img {
+      width: 100%;
+      object-fit: contain;
+      object-position: left center;
     }
   }
 
@@ -166,12 +188,6 @@ import BaseIcon from '@/components/ui/BaseIcon.vue'
   &__text {
     font-size: $text-sm;
     color: rgba($paper, 0.75);
-  }
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
   }
 }
 
