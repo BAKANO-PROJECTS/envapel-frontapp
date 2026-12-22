@@ -93,13 +93,20 @@ class APIBase {
     headers?: Record<string, string>,
     config?: AxiosRequestConfig,
   ): Promise<AxiosResponse<T>> {
-    try {
-      return await this.axiosInstance.get<T>(this.buildUrl(endpoint), {
-        headers: headers || this.getHeaders(),
-        ...config,
-      })
-    } catch (error: unknown) {
-      throw toApiError(error)
+    // Una instancia de Vercel puede responder 503 mientras recupera la conexión.
+    // Reintentamos solo lecturas del sitio, nunca publicaciones ni subidas.
+    const retryable = ['products', 'content', 'admin/products'].includes(endpoint)
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return await this.axiosInstance.get<T>(this.buildUrl(endpoint), {
+          headers: headers || this.getHeaders(),
+          ...config,
+        })
+      } catch (error: unknown) {
+        const failure = toApiError(error)
+        if (!retryable || failure.status !== 503 || attempt >= 2) throw failure
+        await new Promise((resolve) => setTimeout(resolve, 400 * (attempt + 1)))
+      }
     }
   }
 
