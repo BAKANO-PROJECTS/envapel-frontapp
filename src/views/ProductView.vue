@@ -5,7 +5,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { site, whatsappLink } from '@/config/site'
 import { useCatalog } from '@/composables/useCatalog'
 import { useQuote } from '@/composables/useQuote'
-import SackGlyph from '@/components/home/SackGlyph.vue'
+import ProductGallery from '@/components/products/ProductGallery.vue'
 import BaseIcon from '@/components/ui/BaseIcon.vue'
 
 const route = useRoute()
@@ -41,10 +41,7 @@ function quote() {
       </nav>
 
       <div class="product__main">
-        <div class="product__visual">
-          <img v-if="product.image?.url" :src="product.image.url" :alt="product.name" />
-          <SackGlyph v-else :kind="product.kind" :square="product.square" />
-        </div>
+        <ProductGallery class="product__visual" :product="product" eager />
 
         <div class="product__info">
           <p class="section-head__eyebrow">{{ copy.ProductView.texto3 }}</p>
@@ -150,22 +147,10 @@ function quote() {
 
   &__visual {
     flex: 1 1 42%;
-    @include flex(row, center, center);
-    min-height: 22rem;
-    padding: 3rem;
+    align-self: flex-start;
+    border: 1px solid $line;
     border-radius: $radius-lg;
-    background-color: $sand;
-
-    svg {
-      max-width: 15rem;
-    }
-
-    img {
-      width: 100%;
-      max-height: 26rem;
-      object-fit: contain;
-      border-radius: $radius-md;
-    }
+    overflow: hidden;
   }
 
   &__info {
