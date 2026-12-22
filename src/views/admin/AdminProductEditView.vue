@@ -87,6 +87,11 @@ onMounted(load)
               @upload="upload"
               @clear="clearImage"
             />
+            <RouterLink
+              v-if="!isNew"
+              :to="{ name: 'AdminContent', query: { fotos: '1', producto: route.params.id } }"
+              class="btn btn--dark"
+            >Editar carrusel y plano</RouterLink>
           </div>
 
           <div class="box">
