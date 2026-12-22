@@ -1,10 +1,14 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { copy } from '@/config/copy'
 import { site } from '@/config/site'
-import { processSteps } from '@/config/catalog'
 import PageBanner from '@/components/shared/PageBanner.vue'
 import PlantSection from '@/components/home/PlantSection.vue'
 import CtaBand from '@/components/shared/CtaBand.vue'
+
+const principles = computed(() =>
+  [site.about.mission, site.about.vision, site.about.quality].filter((item) => item.text.trim()),
+)
 </script>
 
 <template>
@@ -38,21 +42,12 @@ import CtaBand from '@/components/shared/CtaBand.vue'
       </div>
     </section>
 
-    <section class="about__process">
-      <div class="about__process-inner">
-        <header class="section-head">
-          <p class="section-head__eyebrow">{{ site.process.eyebrow }}</p>
-          <h2 class="section-head__title">{{ site.process.title }}</h2>
-        </header>
-        <div class="about__steps">
-          <article v-for="step in processSteps" :key="step.n">
-            <span>{{ step.n }}</span>
-            <h3>{{ step.title }}</h3>
-            <p>{{ step.text }}</p>
-          </article>
-        </div>
-      </div>
-    </section>
+    <div v-if="principles.length" class="about__principles">
+      <article v-for="(item, index) in principles" :key="index">
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.text }}</p>
+      </article>
+    </div>
 
     <PlantSection />
 
@@ -68,7 +63,7 @@ import CtaBand from '@/components/shared/CtaBand.vue'
 <style scoped lang="scss">
 .about {
   &__story {
-    padding-block: 3.5rem 1rem;
+    padding-block: $space-xl;
   }
 
   &__story-inner {
@@ -136,35 +131,27 @@ import CtaBand from '@/components/shared/CtaBand.vue'
     }
   }
 
-  &__process {
-    padding-block: $space-section 2rem;
-  }
-
-  &__process-inner {
+  &__principles {
     @include container(1240px);
-  }
-
-  &__steps {
-    @include flex-cards(240px, 1.25rem);
+    @include flex-cards(220px, 1rem);
+    padding-bottom: $space-xl;
 
     article {
       @include card;
-      padding: 1.5rem;
+      border-top: 3px solid $kraft;
+      padding: clamp(1rem, 2vw, 1.5rem);
+      overflow-wrap: anywhere;
 
-      span {
-        font-family: $font-mono;
-        font-size: $text-xs;
-        color: $kraft-deep;
-      }
-
-      h3 {
-        @include display($text-lg, 600);
-        margin-block: 0.6rem 0.45rem;
+      h2 {
+        @include display($text-lg);
+        color: $forest;
+        margin-bottom: $space-xs;
       }
 
       p {
-        font-size: $text-sm;
+        font-size: $text-base;
         color: $ink-soft;
+        white-space: pre-line;
       }
     }
   }
