@@ -5,7 +5,7 @@ import { useRouter } from 'vue-router'
 import { whatsappLink } from '@/config/site'
 import { detailFor, type Product } from '@/config/catalog'
 import { useQuote } from '@/composables/useQuote'
-import SackGlyph from '@/components/home/SackGlyph.vue'
+import ProductGallery from './ProductGallery.vue'
 import BaseIcon from '@/components/ui/BaseIcon.vue'
 
 const props = defineProps<{
@@ -20,7 +20,6 @@ const { preselect } = useQuote()
 // El detalle editorial vive en el config y se cruza por slug: si el producto
 // viene del panel sin detalle, la fila igual se pinta con su ficha corta.
 const detail = computed(() => detailFor(props.product.slug))
-const image = computed(() => props.product.image?.url || detail.value?.image)
 
 function quote() {
   preselect(props.product.name)
@@ -30,19 +29,9 @@ function quote() {
 
 <template>
   <article :id="product.slug" class="row" :class="{ 'row--reverse': reverse }">
-    <div class="row__visual">
-      <img
-        v-if="image"
-        :src="image"
-        :alt="detail?.imageAlt || product.name"
-        loading="lazy"
-        decoding="async"
-      />
-      <div v-else class="row__glyph">
-        <SackGlyph :kind="product.kind" :square="product.square" />
-      </div>
+    <ProductGallery class="row__visual" :product="product">
       <span class="row__badge">0{{ index + 1 }} / {{ detail?.tagline || product.name }}</span>
-    </div>
+    </ProductGallery>
 
     <div class="row__copy">
       <p class="section-head__eyebrow">{{ copy.ProductDetailRow.texto }}</p>
@@ -111,22 +100,11 @@ function quote() {
   }
 
   &__visual {
-    position: relative;
     flex: 1 1 42%;
-    @include flex(row, center, center);
     align-self: flex-start;
-    width: 100%;
-    min-height: 18rem;
+    border: 1px solid $line;
     border-radius: $radius-lg;
     overflow: hidden;
-    background-color: $sand;
-
-    img {
-      width: 100%;
-      height: 100%;
-      max-height: 30rem;
-      object-fit: cover;
-    }
 
     @include from('lg') {
       position: sticky;
@@ -134,23 +112,13 @@ function quote() {
     }
   }
 
-  &__glyph {
-    width: 11rem;
-    padding-block: 3rem;
-  }
-
   &__badge {
-    position: absolute;
-    left: 1rem;
-    bottom: 1rem;
-    font-family: $font-mono;
-    font-size: $text-xs;
+    flex: 1 1 11rem;
+    overflow-wrap: anywhere;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    padding: 0.4rem 0.75rem;
-    border-radius: $radius-pill;
-    background: rgba($ink, 0.75);
-    color: $paper;
+    padding-block: 0.45rem;
+    font-weight: 600;
   }
 
   &__copy {
