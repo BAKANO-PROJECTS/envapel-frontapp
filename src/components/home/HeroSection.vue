@@ -24,7 +24,7 @@ onBeforeUnmount(() => window.clearInterval(timer))
 <template>
   <section class="hero">
     <div class="hero__copy">
-      <p class="hero__eyebrow"><span class="hero__flag" aria-hidden="true"></span>{{ site.hero.eyebrow }}</p>
+      <p class="hero__eyebrow"><img class="hero__flag" :src="site.hero.flag.src" :alt="site.hero.flag.alt" width="36" height="27" />{{ site.hero.eyebrow }}</p>
       <h1 class="hero__title">
         {{ site.hero.title[0] }} <span>{{ site.hero.title[1] }}</span>
       </h1>
@@ -101,11 +101,10 @@ onBeforeUnmount(() => window.clearInterval(timer))
     @include flex(row, center, flex-start, 0.75rem);
   }
 
-  // Bandera de Ecuador en tres franjas, sin imagen ni emoji
   &__flag {
-    width: 1.4rem;
-    height: 0.9rem;
-    background: linear-gradient(#f5ce39 50%, #1d4c96 50% 75%, #bc3435 75%);
+    width: 2.25rem;
+    height: 1.6875rem;
+    object-fit: contain;
   }
 
   &__title {
