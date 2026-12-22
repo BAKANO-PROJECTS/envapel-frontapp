@@ -121,6 +121,7 @@ export const copy = {
     texto: 'El número de hojas y la barrera se definen según el peso y el producto.',
   },
   BlueprintSection: {
+    expand: 'Ampliar plano',
     accesibilidad: 'Tipo de saco',
     name: 'Ancho',
     text: 'Medida frontal del saco lleno. Define el área de impresión.',
