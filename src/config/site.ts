@@ -57,6 +57,7 @@ export const site = {
 
   // Copy de la maqueta que Lenin armó y aprobó (20 oct 2026).
   hero: {
+    flag: { src: '/images/ecuador.svg', alt: 'Bandera de Ecuador' },
     eyebrow: 'Fabricamos en Ecuador',
     title: ['Fabricación ecuatoriana.', 'Sacos para cada industria.'],
     text: 'En Envapel desarrollamos y fabricamos sacos de papel multicapa para las exigencias de la construcción, los alimentos, el sector químico y la industria en general. Trabajamos con papel extensible 100 % virgen, fabricación en Ecuador, asesoría técnica y atención directa para cada proyecto.',
@@ -97,6 +98,7 @@ export const site = {
   },
 
   anatomy: {
+    diagram: { src: '', alt: 'Capas de un saco de papel multicapa' },
     eyebrow: 'Anatomía de un saco multicapa',
     title: 'Cada hoja cumple una función',
     text: 'Un saco multicapa no es papel grueso: es una estructura. Toca cada capa para ver qué aporta.',
@@ -120,6 +122,7 @@ export const site = {
   },
 
   plant: {
+    seal: { src: '', alt: 'Certificación FSSC 22000' },
     eyebrow: 'Nuestra planta',
     title: 'Fabricamos en Durán, despachamos a todo el país',
     text: 'Somos fabricantes, no intermediarios. Controlamos el proceso desde la bobina de papel hasta el pallet que llega a tu bodega, con estándares de inocuidad para productos de consumo.',
@@ -186,6 +189,18 @@ export const site = {
   },
 
   about: {
+    mission: {
+      title: 'Misión',
+      text: 'Fabricar en Ecuador sacos de papel multicapa que protejan el producto de cada cliente y se adapten a su línea de envasado.',
+    },
+    vision: {
+      title: 'Visión',
+      text: 'Consolidarnos como referente ecuatoriano en la fabricación de sacos de papel para la agroindustria, los alimentos, la construcción y la industria química.',
+    },
+    quality: {
+      title: 'Política de calidad',
+      text: 'Escuchamos a nuestros clientes y mejoramos continuamente nuestros procesos para entregar sacos que cumplan los requisitos de cada operación.',
+    },
     lead: 'Con 8 años de experiencia, Envapel se especializa en la fabricación de sacos industriales de papel multicapa para granos y polvos, con atención a empresas alimentarias, agroindustriales e industriales de todo el Ecuador.',
     body: 'Desde la planta en Durán acompañamos cada proyecto con atención directa de fábrica. Trabajamos con papel extensible 100 % virgen y un sistema de gestión de inocuidad certificado FSSC 22000 v6 por SGS. El formato, las capas, los gramajes y la impresión de cada saco se definen con tu producto y tu línea de envasado sobre la mesa.',
     facts: [
