@@ -1,108 +1,26 @@
 <script setup lang="ts">
-import { computed, ref, onMounted, onUnmounted } from 'vue'
-import { onBeforeRouteLeave, useRoute } from 'vue-router'
+import ContentFilters from '@/components/admin/ContentFilters.vue'
 import AdminBar from '@/components/admin/AdminBar.vue'
-import { contentService, fields, publication } from '@/services/content'
-import { useToastStore } from '@/stores/toast'
-const route = useRoute(),
-  toast = useToastStore()
-const photos = computed(() => !!route.query.fotos)
-const group = ref('Portada'),
-  search = ref(''),
-  busy = ref(false),
-  loading = ref(true)
-const draft = ref<Record<string, string>>({}),
-  original = ref<Record<string, string>>({})
-const groups = [...new Set(fields.map((f) => f.group))].sort((a, b) => a.localeCompare(b, 'es'))
-const visible = computed(() =>
-  fields.filter((f) => {
-    const q = search.value.trim().toLowerCase()
-    if (photos.value && !f.image) return false
-    if (q)
-      return [f.group, f.label, f.original, original.value[f.key]]
-        .join(' ')
-        .toLowerCase()
-        .includes(q)
-    return photos.value || group.value === f.group
-  }),
-)
-const changed = computed(() => fields.filter((f) => draft.value[f.key] !== original.value[f.key]))
-function reset() {
-  original.value = Object.fromEntries(
-    fields.map((f) => [f.key, publication.value?.fields[f.key] ?? f.original]),
-  )
-  draft.value = { ...original.value }
-}
-async function start() {
-  loading.value = true
-  try {
-    await contentService.load()
-    reset()
-  } catch {
-    toast.error('No pudimos cargar el contenido. Vuelve a intentarlo.')
-  } finally {
-    loading.value = false
-  }
-}
-async function save() {
-  if (busy.value || !publication.value) return
-  const values = { ...publication.value.fields }
-  for (const f of changed.value) {
-    const value = draft.value[f.key]?.trim()
-    if (
-      !value ||
-      (f.key.endsWith('_url') && !/^https:\/\/\S+$/i.test(value)) ||
-      (f.key === 'site_whatsapp' && !/^\d{7,15}$/.test(value))
-    ) {
-      toast.error('Revisa ' + f.group + ' · ' + f.label)
-      return
-    }
-    if (value === f.original) delete values[f.key]
-    else values[f.key] = value
-  }
-  busy.value = true
-  try {
-    await contentService.publish({ revision: publication.value.revision, fields: values })
-    reset()
-    toast.success('Cambios publicados')
-  } catch (e) {
-    toast.error((e as Error).message)
-  } finally {
-    busy.value = false
-  }
-}
-async function upload(event: Event, key: string) {
-  const input = event.target as HTMLInputElement,
-    file = input.files?.[0]
-  input.value = ''
-  if (!file) return
-  if (file.size > 4000000 || !['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
-    toast.error('Usa JPG, PNG o WebP de hasta 4 MB')
-    return
-  }
-  busy.value = true
-  try {
-    draft.value[key] = await contentService.upload(file)
-  } catch (e) {
-    toast.error((e as Error).message)
-  } finally {
-    busy.value = false
-  }
-}
-function warn(event: BeforeUnloadEvent) {
-  if (changed.value.length || busy.value) {
-    event.preventDefault()
-    event.returnValue = true
-  }
-}
-onBeforeRouteLeave(
-  () => !busy.value && (!changed.value.length || confirm('¿Salir sin publicar los cambios?')),
-)
-onMounted(() => {
-  void start()
-  window.addEventListener('beforeunload', warn)
-})
-onUnmounted(() => window.removeEventListener('beforeunload', warn))
+import GalleryEditor from '@/components/admin/GalleryEditor.vue'
+import { useContentEditor } from '@/composables/useContentEditor'
+const {
+  photos,
+  group,
+  groups,
+  search,
+  busy,
+  loading,
+  draft,
+  original,
+  visible,
+  changed,
+  failedProducts,
+  reset,
+  start,
+  save,
+  upload,
+  publication,
+} = useContentEditor()
 </script>
 <template>
   <div class="workspace">
@@ -123,7 +41,7 @@ onUnmounted(() => window.removeEventListener('beforeunload', warn))
           }}
         </button>
       </header>
-      <p v-if="loading">Cargando contenido…</p>
+      <div v-if="loading" class="skeleton" role="status" aria-label="Cargando contenido"></div>
       <button
         v-else-if="!publication || !Object.keys(draft).length"
         class="btn btn--dark"
@@ -151,15 +69,20 @@ onUnmounted(() => window.removeEventListener('beforeunload', warn))
           <button v-if="changed.length" :disabled="busy" @click="reset">Descartar cambios</button>
         </div>
         <p v-if="photos">
-          JPG, PNG o WebP de hasta 4 MB. Para cambiar la foto propia de un producto, abre
-          <RouterLink to="/admin">Productos</RouterLink>.
+          JPG, PNG o WebP de hasta 4 MB por imagen. En cada carrusel, la foto principal aparece
+          primero. Publica los cambios para que se vean en la web.
         </p>
+        <p v-if="failedProducts" role="alert">
+          No se cargaron los carruseles ni los planos. Publica tus otros cambios y vuelve a cargar
+          la página.
+        </p>
+        <ContentFilters v-model="search" :photos="photos" />
         <p v-if="!visible.length">No encontramos campos para esa búsqueda.</p>
         <div :class="{ gallery: photos }">
           <article
             v-for="f in visible"
             :key="f.key"
-            :class="{ modified: draft[f.key] !== original[f.key] }"
+            :class="{ modified: draft[f.key] !== original[f.key], wide: f.gallery }"
           >
             <div class="heading">
               <label :for="f.key">{{ photos || search ? f.group + ' · ' : '' }}{{ f.label }}</label>
@@ -171,15 +94,28 @@ onUnmounted(() => window.removeEventListener('beforeunload', warn))
                 Restaurar original
               </button>
             </div>
-            <template v-if="f.image">
-              <img :src="draft[f.key]" :alt="f.group + ' ' + f.label" loading="lazy" />
+            <GalleryEditor
+              v-if="f.gallery"
+              v-model="draft[f.key]!"
+              :product="f.gallery"
+              :busy="busy"
+              @upload="(event, index) => upload(event, f, index)"
+            />
+            <template v-else-if="f.image">
+              <img
+                v-if="draft[f.key]"
+                :src="draft[f.key]"
+                :alt="f.group + ' ' + f.label"
+                loading="lazy"
+              />
+              <p v-else>Se muestra la ilustración original del sitio.</p>
               <label class="pick"
                 >Cambiar imagen<input
                   :id="f.key"
                   type="file"
                   accept="image/jpeg,image/webp,image/png"
                   :disabled="busy"
-                  @change="upload($event, f.key)"
+                  @change="upload($event, f)"
               /></label>
             </template>
             <textarea
@@ -264,9 +200,17 @@ p {
   font-size: 0.9rem;
 }
 .gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(285px, 100%), 1fr));
-  gap: 1rem;
+  @include flex-cards(285px, 1rem);
+  align-items: flex-start;
+  .wide {
+    flex-basis: 100%;
+  }
+}
+.skeleton {
+  margin-top: 2rem;
+  height: 24rem;
+  background: repeating-linear-gradient($line 0 5rem, transparent 5rem 6rem);
+  border-radius: $radius-md;
 }
 article {
   background: white;
@@ -274,6 +218,7 @@ article {
   padding: 1.1rem;
   border-radius: 14px;
   margin-bottom: 0.75rem;
+  min-width: 0;
   box-shadow: 0 2px 5px #093f3305;
 }
 .modified {
@@ -305,6 +250,7 @@ img {
   border-radius: 8px;
 }
 .pick {
+  display: block;
   position: relative;
   overflow: hidden;
   color: $forest;
