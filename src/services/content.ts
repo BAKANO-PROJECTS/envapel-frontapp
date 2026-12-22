@@ -74,6 +74,13 @@ const groups: Record<string, string> = {
   sisterBrand: 'Marca asociada',
 }
 const labels: Record<string, string> = {
+  mission: 'Misión',
+  vision: 'Visión',
+  quality: 'Política de calidad',
+  seal: 'Sello de certificación',
+  flag: 'Bandera de Ecuador',
+  diagram: 'Diagrama de capas',
+  expand: 'Botón para ampliar',
   name: 'Nombre',
   legalName: 'Razón social',
   group: 'Grupo',
@@ -149,7 +156,9 @@ function register(object: object, path: string[]) {
     const image = ['src', 'image'].includes(key)
     const page = parts[1] === 'pages'
     const section = parts[page ? 2 : 1]!
-    const group = groups[section] ?? (page ? label(section).trim() : 'Empresa')
+    const group = parts.includes('seal')
+      ? 'Nosotros'
+      : (groups[section] ?? (page ? label(section).trim() : 'Empresa'))
     const names = parts.slice(page ? 3 : parts.length > 2 ? 2 : 1)
     fields.push({
       key: id,
@@ -192,7 +201,9 @@ class ContentService extends APIBase {
   async upload(file: File) {
     const body = new FormData()
     body.append('image', file)
-    return (await this.post<{ url: string }>('admin/content/image', body)).data.url
+    return (
+      await this.post<{ url: string }>('admin/content/image', body, undefined, { timeout: 60000 })
+    ).data.url
   }
 }
 export const contentService = new ContentService()
